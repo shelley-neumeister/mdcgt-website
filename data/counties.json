@@ -263,8 +263,10 @@
         {
           "date": "2026-12-06",
           "note": "Migrated from Sept 30 status board into counties.json."
-        },
-        {
+        }
+      ]
+    },
+    {
       "id": "calvert",
       "name": "Calvert",
       "region": "Southern Maryland",
@@ -409,8 +411,6 @@
           "date": "2026-12-06",
           "note": "Migrated from Sept 30 status board into counties.json."
         }
-      ]
-    }
       ]
     }
   ]
