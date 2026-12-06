@@ -413,5 +413,277 @@
         }
       ]
     }
+    {
+      "id": "baltimore-county",
+      "name": "Baltimore County",
+      "region": "Baltimore Region",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "Moratorium Extended to 12/31/27",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-12-31",
+      "card": {
+        "what_is_happening": "The County Council unanimously extended its data center pause while reviewing a 42-acre project proposed in Woodlawn.",
+        "what_is_next": "Moratorium runs through December 31, 2027 while officials finalize countywide rules."
+      },
+      "details": {
+        "projects": [
+          {
+            "name": "Woodlawn Data Center Proposal",
+            "developer": null,
+            "power_mw": 150,
+            "homes_equivalent": "roughly 120,000 homes",
+            "stage": "Proposed"
+          }
+        ],
+        "governance_actions": [
+          {
+            "measure": "Moratorium Extension",
+            "type": "Moratorium",
+            "enacted_date": "2026-09-22",
+            "expires_date": "2027-12-31",
+            "plain_description": "Council voted unanimously to extend the moratorium through December 31, 2027."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Extension resolved, though the original sponsor still calls the timing premature."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Baltimore County Government",
+          "url": "https://www.baltimorecountymd.gov/",
+          "date": "2026-09-22",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "baltimore-city",
+      "name": "Baltimore City",
+      "region": "Baltimore Region",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "1-Year Pause Enacted",
+      "confidence": "VERIFIED",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "City leaders enacted a one-year pause tied to a delayed state impact report, following concerns around a utility transmission project at the Baltimore Peninsula.",
+        "what_is_next": "Pause remains in place while the city awaits the delayed state data center impact report."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "1-Year Data Center Pause",
+            "type": "Moratorium",
+            "enacted_date": null,
+            "expires_date": null,
+            "plain_description": "One-year pause timed explicitly against the state impact report now confirmed delayed."
+          }
+        ],
+        "transmission_burden": "BGE transmission line project at the Baltimore Peninsula.",
+        "assessment_note": "No single named commercial data center proposal; action traces to local utility transmission plans."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "City of Baltimore Government",
+          "url": "https://www.baltimorecity.gov/",
+          "date": "2026-09-30",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "harford",
+      "name": "Harford",
+      "region": "Baltimore Region",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Permanent Ban",
+      "status_chip": "Permanent Ban · Contested",
+      "confidence": "VERIFIED",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "Harford passed Maryland's first permanent ban on commercial data centers in a 7-0 vote, though legal experts and supporters question if the language will hold up in court.",
+        "what_is_next": "No named project is pending; watching for potential legal challenges or legislative revisions."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "Permanent Data Center Ban",
+            "type": "Permanent Ban",
+            "enacted_date": "2026-06-01",
+            "expires_date": null,
+            "plain_description": "Preemptive 7-0 council vote enacting Maryland's first permanent ban on commercial data centers."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Legal durability contested — reporting and supporters have flagged the bill's language as legally vulnerable."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Harford County Government",
+          "url": "https://www.harfordcountymd.gov/",
+          "date": "2026-06-01",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "carroll",
+      "name": "Carroll",
+      "region": "Baltimore Region",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "1-Year Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-02-19",
+      "card": {
+        "what_is_happening": "Carroll enacted one of Maryland's earliest one-year data center pauses as a precaution, with no specific facility proposed.",
+        "what_is_next": "Moratorium runs through February 19, 2027 while officials review local zoning rules."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "1-Year Moratorium",
+            "type": "Moratorium",
+            "enacted_date": "2026-02-19",
+            "expires_date": "2027-02-19",
+            "plain_description": "Preemptive one-year moratorium enacted February 19, 2026."
+          }
+        ],
+        "transmission_burden": "Crossed by the Maryland Piedmont Reliability Project (MPRP) transmission line.",
+        "assessment_note": "Among the earliest county actions statewide; no specific named proposal."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Carroll County Government",
+          "url": "https://www.carrollcountymd.gov/",
+          "date": "2026-02-19",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "howard",
+      "name": "Howard",
+      "region": "Baltimore Region",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "17-Month Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "The County Council unanimously passed a 17-month preemptive pause and created a task force to write siting rules before any developer applies.",
+        "what_is_next": "Task force is being staffed to draft permanent data center siting standards."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "CB31-2026 (S.M.A.R.T. Siting Act)",
+            "type": "Moratorium",
+            "enacted_date": null,
+            "expires_date": null,
+            "plain_description": "Passed unanimously to enact a 17-month preemptive moratorium and establish a siting task force."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Preemptive pause with no named commercial project."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Howard County Government",
+          "url": "https://www.howardcountymd.gov/",
+          "date": "2026-09-30",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "anne-arundel",
+      "name": "Anne Arundel",
+      "region": "Baltimore Region",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "15-Month Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-12-22",
+      "card": {
+        "what_is_happening": "The County Council unanimously passed a 15-month pause on new commercial data centers after setting aside an outright ban; existing defense facilities near Fort Meade are separate.",
+        "what_is_next": "Moratorium runs through December 2027 while the county develops commercial siting rules."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "15-Month Moratorium",
+            "type": "Moratorium",
+            "enacted_date": "2026-09-22",
+            "expires_date": "2027-12-22",
+            "plain_description": "Passed unanimously on September 22, 2026 after a stronger outright-ban bill was set aside."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Hosts pre-existing federal/defense data center infrastructure near Fort Meade — a separate category from commercial proposals."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Anne Arundel County Government",
+          "url": "https://www.aacounty.org/",
+          "date": "2026-09-22",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    }
   ]
 }
