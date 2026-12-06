@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "board_updated": "2026-12-06",
+    "statewide_banner": {
+      "text": "Gov. Moore's Sept 23 executive order created a statewide data center review process.",
+      "link": "/eo.html"
+    }
+  },
+  "counties": [
+    {
+      "id": "prince-georges",
+      "name": "Prince George's",
+      "region": "Central Maryland — I-270 / I-95 Corridor",
+      "is_pilot": true,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "2-Year Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2028-07-07",
+      "card": {
+        "what_is_happening": "The County Council paused new commercial data center approvals for two years while reviewing proposals at Landover Mall, Konterra, and Brandywine.",
+        "what_is_next": "Moratorium runs through July 7, 2028; council members are debating permanent zoning rules."
+      },
+      "details": {
+        "projects": [
+          {
+            "name": "Landover Mall / Brightseat",
+            "developer": null,
+            "power_mw": null,
+            "homes_equivalent": null,
+            "stage": "Proposed"
+          }
+        ],
+        "governance_actions": [
+          {
+            "measure": "CR-066-2026",
+            "type": "Moratorium",
+            "enacted_date": "2026-07-07",
+            "expires_date": "2028-07-07",
+            "plain_description": "Two-year countywide pause on new data center applications."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Longest moratorium in Maryland; Council Chair has stated on record a preference for a full ban."
+      },
+      "last_verified": "2026-12-06",
+      "sources": [
+        {
+          "title": "Prince George's County Council",
+          "url": "https://pgccouncil.us/",
+          "date": "2026-07-07",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Added starter record for schema validation test."
+        }
+      ]
+    },
+    {
+      "id": "garrett",
+      "name": "Garrett",
+      "region": "Western Maryland",
+      "is_pilot": false,
+      "has_documented_activity": false,
+      "status_bucket": "No Known Activity",
+      "status_chip": "No Activity Found",
+      "confidence": "UNKNOWN",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "No commercial data center proposals have surfaced in public records, though the county carries major regional power lines.",
+        "what_is_next": "No active proposals or county votes scheduled."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [],
+        "transmission_burden": "Crossed by the Mid-Atlantic Resiliency Link (MARL) transmission line without hosting a data center.",
+        "assessment_note": null
+      },
+      "last_verified": "2026-12-06",
+      "sources": [],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Added starter record for schema validation test."
+        }
+      ]
+    }
+  ]
+}
