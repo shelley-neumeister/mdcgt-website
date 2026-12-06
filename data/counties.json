@@ -682,7 +682,351 @@
         {
           "date": "2026-12-06",
           "note": "Migrated from Sept 30 status board into counties.json."
+        },
+        {
+      "id": "queen-annes",
+      "name": "Queen Anne's",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "12-Mo Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-06-04",
+      "card": {
+        "what_is_happening": "County officials approved a preemptive one-year pause on data center applications, with no specific facility proposed.",
+        "what_is_next": "Moratorium runs through June 4, 2027 while officials review local zoning rules."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "12-Month Moratorium",
+            "type": "Moratorium",
+            "enacted_date": "2026-06-04",
+            "expires_date": "2027-06-04",
+            "plain_description": "Preventative 12-month moratorium approved June 4, 2026, effective immediately."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Preemptive pause — no specific named proposal."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Queen Anne's County Government",
+          "url": "https://www.qac.org/",
+          "date": "2026-06-04",
+          "type": "primary"
         }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "cecil",
+      "name": "Cecil",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": false,
+      "status_bucket": "No Known Activity",
+      "status_chip": "No Activity Found",
+      "confidence": "UNKNOWN",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "No commercial data center proposals, pauses, or bans have surfaced in current public records.",
+        "what_is_next": "No active proposals or county votes scheduled."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [],
+        "transmission_burden": null,
+        "assessment_note": null
+      },
+      "last_verified": "2026-09-30",
+      "sources": [],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "kent",
+      "name": "Kent",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Under Discussion",
+      "status_chip": "Zoning Ordinance Enacted",
+      "confidence": "VERIFIED",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "Kent skipped a temporary pause and went straight to a permanent zoning law restricting data centers to industrial districts, with no active project on the books.",
+        "what_is_next": "Permanent industrial-only zoning rules are now in place; no proposals pending."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "Permanent Data Center Zoning Ordinance",
+            "type": "Zoning Ordinance",
+            "enacted_date": null,
+            "expires_date": null,
+            "plain_description": "Preemptive permanent zoning ordinance restricting data centers to industrial districts."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Officials confirm this was preemptive — no proposal on the books."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Kent County Government",
+          "url": "https://www.kentcounty.com/",
+          "date": "2026-09-30",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "caroline",
+      "name": "Caroline",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "County Pause · Federalsburg Proposal",
+      "confidence": "VERIFIED",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "The county enacted a one-year pause for unincorporated land, while the town of Federalsburg passed its own three-year pause after a farmland data center was proposed near a sturgeon spawning site.",
+        "what_is_next": "Both county and town pauses are active while residents and officials contest the Federalsburg proposal."
+      },
+      "details": {
+        "projects": [
+          {
+            "name": "Federalsburg Farmland Data Center",
+            "developer": null,
+            "power_mw": null,
+            "homes_equivalent": null,
+            "stage": "Proposed"
+          }
+        ],
+        "governance_actions": [
+          {
+            "measure": "County 1-Year Moratorium",
+            "type": "Moratorium",
+            "enacted_date": null,
+            "expires_date": null,
+            "plain_description": "County-level one-year moratorium covering unincorporated land only."
+          },
+          {
+            "measure": "Town of Federalsburg 3-Year Moratorium",
+            "type": "Moratorium",
+            "enacted_date": null,
+            "expires_date": null,
+            "plain_description": "Three-year municipal pause enacted in response to a live farmland proposal near a Chesapeake sturgeon spawning site."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Live, contested proposal facing organized local opposition in incorporated Federalsburg."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Caroline County Government",
+          "url": "https://www.carolinemd.org/",
+          "date": "2026-09-30",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "talbot",
+      "name": "Talbot",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": false,
+      "status_bucket": "No Known Activity",
+      "status_chip": "No Activity Found",
+      "confidence": "UNKNOWN",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "No data center is proposed here, though a major developer is headquartered in Easton and local advocates have called for a preemptive pause.",
+        "what_is_next": "No moratorium or zoning vote enacted."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [],
+        "transmission_burden": null,
+        "assessment_note": "TeraWulf (developer behind Charles County's Newburg proposal) is headquartered in Easton — a corporate HQ, not a facility site."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "dorchester",
+      "name": "Dorchester",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": false,
+      "status_bucket": "Under Discussion",
+      "status_chip": "Considering — Not Enacted",
+      "confidence": "ASSESSMENT",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "The County Council has discussed regulating data centers proactively and weighing a temporary pause, but no formal measure has passed yet.",
+        "what_is_next": "Watching future council agendas for a formal moratorium or zoning vote."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [],
+        "transmission_burden": null,
+        "assessment_note": "Discussed proactive regulation alongside Wicomico County; no enactment confirmed."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "wicomico",
+      "name": "Wicomico",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "Moratorium (~1 Year)",
+      "confidence": "ASSESSMENT",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "The county reportedly adopted a roughly one-year pause in August 2026, while the City of Salisbury is weighing its own separate review process.",
+        "what_is_next": "Awaiting primary county documentation to confirm exact moratorium terms and expiration date."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "Reported ~1-Year Moratorium",
+            "type": "Moratorium",
+            "enacted_date": "2026-08-06",
+            "expires_date": null,
+            "plain_description": "Reported adopted around August 6, 2026; exact terms not yet confirmed from a primary source."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Marked ASSESSMENT until primary resolution text is verified; Salisbury separately weighing its own review process."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "somerset",
+      "name": "Somerset",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": false,
+      "status_bucket": "Under Discussion",
+      "status_chip": "Recommended, Not Confirmed",
+      "confidence": "ASSESSMENT",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "No data centers have been proposed according to county economic development officials; a temporary pause has been recommended, but no vote is confirmed.",
+        "what_is_next": "Watching for a formal county vote on the recommended moratorium."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [],
+        "transmission_burden": null,
+        "assessment_note": "Moratorium recommended, but no enacted vote confirmed in public records."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "worcester",
+      "name": "Worcester",
+      "region": "Eastern Shore & Upper Bay",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "12-Mo Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-07-21",
+      "card": {
+        "what_is_happening": "The county passed a preemptive one-year pause on both data centers and undersea cable landing stations; Pocomoke City also passed its own one-year pause.",
+        "what_is_next": "County moratorium runs through July 21, 2027 while officials review siting rules."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "Resolution 26-18",
+            "type": "Moratorium",
+            "enacted_date": "2026-07-21",
+            "expires_date": "2027-07-21",
+            "plain_description": "Countywide 12-month pause on both data centers and cable landing stations; Pocomoke City separately passed a 1-year pause on September 28, 2026."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Preemptive county and municipal pauses — no specific commercial project named."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Worcester County Government",
+          "url": "https://www.co.worcester.md.us/",
+          "date": "2026-07-21",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    }
       ]
     }
   ]
