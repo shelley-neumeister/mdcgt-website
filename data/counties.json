@@ -263,7 +263,154 @@
         {
           "date": "2026-12-06",
           "note": "Migrated from Sept 30 status board into counties.json."
+        },
+        {
+      "id": "calvert",
+      "name": "Calvert",
+      "region": "Southern Maryland",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "6-Month Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-02-28",
+      "card": {
+        "what_is_happening": "Commissioners unanimously paused new data center approvals for six months while reviewing the proposed Appeal Digital Park; an earlier AWS project withdrew.",
+        "what_is_next": "Moratorium runs through February 28, 2027 while officials review local zoning rules."
+      },
+      "details": {
+        "projects": [
+          {
+            "name": "Appeal Digital Park",
+            "developer": "Natelli Holdings",
+            "power_mw": null,
+            "homes_equivalent": null,
+            "stage": "Proposed"
+          },
+          {
+            "name": "AWS / Constellation Proposal",
+            "developer": "AWS / Constellation",
+            "power_mw": null,
+            "homes_equivalent": null,
+            "stage": "Withdrawn"
+          }
+        ],
+        "governance_actions": [
+          {
+            "measure": "6-Month Moratorium",
+            "type": "Moratorium",
+            "enacted_date": "2026-08-18",
+            "expires_date": "2027-02-28",
+            "plain_description": "Board of Commissioners unanimously enacted a 6-month moratorium effective August 28, 2026."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": null
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Calvert County Government",
+          "url": "https://www.calvertcountymd.gov/",
+          "date": "2026-08-18",
+          "type": "primary"
         }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "charles",
+      "name": "Charles",
+      "region": "Southern Maryland",
+      "is_pilot": true,
+      "has_documented_activity": true,
+      "status_bucket": "Active Proposal",
+      "status_chip": "Active Proposal · Contested",
+      "confidence": "VERIFIED",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "A developer proposed a major data center in Newburg tied to repowering the retired Morgantown power plant with natural gas, with no formal county pause in place.",
+        "what_is_next": "A proposed zoning amendment was sent back to the planning board twice; awaiting a confirmed final Commission vote."
+      },
+      "details": {
+        "projects": [
+          {
+            "name": "Newburg Data Center (Morgantown Plant Site)",
+            "developer": "TeraWulf",
+            "power_mw": 1000,
+            "homes_equivalent": "roughly 800,000 homes",
+            "stage": "Proposed"
+          }
+        ],
+        "governance_actions": [
+          {
+            "measure": "Zoning Amendment",
+            "type": "Zoning Ordinance",
+            "enacted_date": null,
+            "expires_date": null,
+            "plain_description": "Zoning amendment sent back to the planning board twice; final Commission vote not yet located in public records."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "No formal moratorium enacted despite active community opposition and repeated planning board referrals."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Charles County Government",
+          "url": "https://www.charlescountymd.gov/",
+          "date": "2026-09-01",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "st-marys",
+      "name": "St. Mary's",
+      "region": "Southern Maryland",
+      "is_pilot": false,
+      "has_documented_activity": false,
+      "status_bucket": "No Known Activity",
+      "status_chip": "No Landed Proposal",
+      "confidence": "VERIFIED",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "Confirmed to have zero commercial data center proposals on record, largely because the county lacks the high-voltage power infrastructure developers target.",
+        "what_is_next": "No active proposals or county votes scheduled."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [],
+        "transmission_burden": null,
+        "assessment_note": "Correctly excluded from the statewide documented-activity count; lacks the grid capacity found in neighboring Calvert and Charles counties."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "St. Mary's County Government",
+          "url": "https://www.stmaryscountymd.gov/",
+          "date": "2026-09-30",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    }
       ]
     }
   ]
