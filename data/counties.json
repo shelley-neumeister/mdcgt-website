@@ -682,8 +682,10 @@
         {
           "date": "2026-12-06",
           "note": "Migrated from Sept 30 status board into counties.json."
-        },
-        {
+      }
+      ]
+    },
+    {     
       "id": "queen-annes",
       "name": "Queen Anne's",
       "region": "Eastern Shore & Upper Bay",
@@ -1026,7 +1028,7 @@
           "note": "Migrated from Sept 30 status board into counties.json."
         }
       ]
-    }
+   }
       ]
     }
   ]
