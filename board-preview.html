@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDCGT — Preview Status Board</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px; color: #1f2937; background: #f9fafb; }
+    header { margin-bottom: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .stat-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; }
+    .stat-num { font-size: 1.6rem; font-weight: 700; display: block; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0; }
+    #county-search { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; min-width: 240px; font-size: 0.95rem; }
+    .filter-btn { padding: 7px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 999px; cursor: pointer; font-size: 0.85rem; }
+    .filter-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+    .region-section { margin-top: 28px; }
+    .region-count { font-size: 0.9rem; font-weight: 400; color: #6b7280; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .county-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-top h3 { margin: 0; font-size: 1.1rem; }
+    .pilot-badge { font-size: 0.7rem; background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; vertical-align: middle; }
+    .status-chip { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .chip-filled { background: #1e3a5f; color: #fff; }
+    .chip-outlined { border: 1.5px solid #6b7280; color: #374151; background: #fff; }
+    .meta-line { font-size: 0.82rem; color: #4b5563; font-weight: 600; }
+    .card-happening, .card-next { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+    .card-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid #f3f4f6; display: flex; justify-content: space-between; font-size: 0.82rem; color: #6b7280; }
+    .card-footer a { color: #1e3a5f; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Maryland Data Center Governance Tracker <small id="board-updated" style="font-size:0.5em; color:#6b7280;"></small></h1>
+    <p>Plain-English preview powered automatically by <code>data/counties.json</code>.</p>
+  </header>
+
+  <section class="stats">
+    <div class="stat-box"><span class="stat-num" id="stat-documented">—</span>Documented Activity</div>
+    <div class="stat-box"><span class="stat-num" id="stat-pauses">—</span>Temporary Pauses</div>
+    <div class="stat-box"><span class="stat-num" id="stat-bans">—</span>Permanent Bans</div>
+    <div class="stat-box"><span class="stat-num" id="stat-pilots">—</span>MDCGT Pilot Counties</div>
+  </section>
+
+  <section class="controls">
+    <input type="text" id="county-search" placeholder="Find your county (e.g., Prince George's)..." />
+    <button class="filter-btn active" data-bucket="ALL">All</button>
+    <button class="filter-btn" data-bucket="Temporary Pause">Temporary Pause</button>
+    <button class="filter-btn" data-bucket="Active Proposal">Active Proposal</button>
+    <button class="filter-btn" data-bucket="Permanent Ban">Permanent Ban</button>
+    <button class="filter-btn" data-bucket="Under Discussion">Under Discussion</button>
+    <button class="filter-btn" data-bucket="No Known Activity">No Known Activity</button>
+  </section>
+
+  <main id="board-container">Loading counties...</main>
+
+  <script src="./js/board.js"></script>
+</body>
+</html>
