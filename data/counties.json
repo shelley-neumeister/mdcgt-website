@@ -89,5 +89,182 @@
         }
       ]
     }
+    {
+      "id": "allegany",
+      "name": "Allegany",
+      "region": "Western Maryland",
+      "is_pilot": false,
+      "has_documented_activity": false,
+      "status_bucket": "No Known Activity",
+      "status_chip": "No Activity Found",
+      "confidence": "UNKNOWN",
+      "pause_expires": null,
+      "card": {
+        "what_is_happening": "No commercial data center proposals have surfaced in public records, though the county carries major regional power lines.",
+        "what_is_next": "No active proposals or county votes scheduled."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [],
+        "transmission_burden": "Crossed by the Mid-Atlantic Resiliency Link (MARL) transmission line without hosting a data center.",
+        "assessment_note": null
+      },
+      "last_verified": "2026-09-30",
+      "sources": [],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "washington",
+      "name": "Washington",
+      "region": "Western Maryland",
+      "is_pilot": false,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "12-Mo Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-06-30",
+      "card": {
+        "what_is_happening": "County commissioners voted 4-1 to pause new data center applications for one year as a precaution, with no specific project named.",
+        "what_is_next": "Moratorium runs through June 30, 2027 while officials review local rules."
+      },
+      "details": {
+        "projects": [],
+        "governance_actions": [
+          {
+            "measure": "12-Month Moratorium",
+            "type": "Moratorium",
+            "enacted_date": "2026-06-30",
+            "expires_date": "2027-06-30",
+            "plain_description": "Preemptive 12-month pause on new data center applications approved 4-1."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Preemptive pause — no specific commercial proposal named."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Washington County Government",
+          "url": "https://www.washco-md.net/",
+          "date": "2026-06-30",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "frederick",
+      "name": "Frederick",
+      "region": "Central Maryland — I-270 / I-95 Corridor",
+      "is_pilot": true,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "Under Construction · Pause to 7/1/27",
+      "confidence": "VERIFIED",
+      "pause_expires": "2027-07-01",
+      "card": {
+        "what_is_happening": "The massive Quantum Frederick campus is under construction, while the county extended its pause on new applications and rejected a $110M developer deal.",
+        "what_is_next": "Application pause runs through July 1, 2027 as the county revisits zoning and community-benefit terms."
+      },
+      "details": {
+        "projects": [
+          {
+            "name": "Quantum Frederick",
+            "developer": "Quantum Loophole / Catellus",
+            "power_mw": 2400,
+            "homes_equivalent": "roughly 2 million homes",
+            "stage": "Under Construction"
+          }
+        ],
+        "governance_actions": [
+          {
+            "measure": "Application Pause Extension",
+            "type": "Moratorium",
+            "enacted_date": "2026-09-14",
+            "expires_date": "2027-07-01",
+            "plain_description": "Extended the county's pause on new data center applications through July 1, 2027; same day County Executive rejected a $110M DRRA community-benefits deal over an 8-year zoning freeze."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": "Active flagship campus (2.4 GW) proceeding under prior approvals while new applications remain paused."
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Frederick County Government",
+          "url": "https://www.frederickcountymd.gov/",
+          "date": "2026-09-14",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    },
+    {
+      "id": "montgomery",
+      "name": "Montgomery",
+      "region": "Central Maryland — I-270 / I-95 Corridor",
+      "is_pilot": true,
+      "has_documented_activity": true,
+      "status_bucket": "Temporary Pause",
+      "status_chip": "18-Month Moratorium",
+      "confidence": "VERIFIED",
+      "pause_expires": "2028-01-28",
+      "card": {
+        "what_is_happening": "The County Council unanimously passed an 18-month pause and new zoning safeguards while reviewing a proposed data center on the former Dickerson coal-plant site.",
+        "what_is_next": "Moratorium runs through January 28, 2028 while new zoning limits take effect."
+      },
+      "details": {
+        "projects": [
+          {
+            "name": "Dickerson Data Center Campus",
+            "developer": null,
+            "power_mw": null,
+            "homes_equivalent": null,
+            "stage": "Proposed"
+          }
+        ],
+        "governance_actions": [
+          {
+            "measure": "18-Month Moratorium & Companion Zoning Bill",
+            "type": "Moratorium",
+            "enacted_date": "2026-07-28",
+            "expires_date": "2028-01-28",
+            "plain_description": "Passed 11-0 to pause new approvals for 18 months alongside a companion zoning bill adding future safeguards."
+          }
+        ],
+        "transmission_burden": null,
+        "assessment_note": null
+      },
+      "last_verified": "2026-09-30",
+      "sources": [
+        {
+          "title": "Montgomery County Council",
+          "url": "https://www.montgomerycountymd.gov/",
+          "date": "2026-07-28",
+          "type": "primary"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-06",
+          "note": "Migrated from Sept 30 status board into counties.json."
+        }
+      ]
+    }
   ]
 }
