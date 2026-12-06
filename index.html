@@ -243,7 +243,47 @@
   .stat-card.amber{border-left-color:var(--amber);}
   .stat-card.navy{border-left-color:var(--navy);}
 
-  main{max-width:1280px;margin:0 auto;padding:56px 28px 20px;}
+  main{max-width:1280px;margin:0 auto;padding:44px 28px 20px;}
+
+  .board-controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    margin-bottom:36px;
+    padding:16px 18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  #county-search{
+    padding:9px 14px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    min-width:250px;
+    flex:1;
+    font-family:'Work Sans',sans-serif;
+    font-size:14px;
+    color:var(--navy);
+  }
+  #county-search:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+  .filter-group{display:flex;flex-wrap:wrap;gap:6px;}
+  .filter-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:7px 12px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--slate);
+    border-radius:20px;
+    cursor:pointer;
+    transition:all .12s ease;
+  }
+  .filter-btn:hover{border-color:var(--navy);color:var(--navy);}
+  .filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
 
   .section-head{
     display:flex;
@@ -279,6 +319,7 @@
     display:flex;
     flex-direction:column;
     gap:10px;
+    height:100%;
     position:relative;
     transition:box-shadow .15s ease, transform .15s ease;
   }
@@ -291,10 +332,11 @@
   .county-card.severity-active{border-top:4px solid var(--gold);}
   .county-card.severity-quiet{border-top:4px solid var(--line);}
 
-  .county-card-link{text-decoration:none;color:inherit;display:block;}
+  .county-card-link{text-decoration:none;color:inherit;display:block;height:100%;}
   .county-card-link .county-card{cursor:pointer;}
   .card-view-link{
-    margin-top:2px;
+    margin-top:auto;
+    padding-top:6px;
     font-family:'IBM Plex Mono',monospace;
     font-size:11px;
     font-weight:600;
@@ -427,7 +469,7 @@
     .header-inner{flex-wrap:wrap;}
     nav.primary{gap:14px;font-size:11px;order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding-top:8px;}
     .wordmark .sub{display:none;}
-    main{padding:40px 16px 10px;}
+    main{padding:32px 16px 10px;}
     .hero{padding:44px 16px 32px;}
     .stat-strip{padding:0 16px;}
   }
@@ -459,7 +501,7 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <div class="eyebrow mono">Statewide Status Board · Updated 2026-09-30</div>
+    <div class="eyebrow mono" id="board-updated">Statewide Status Board · Loading...</div>
     <h1>Every Maryland county's data&nbsp;center fight, in one place.</h1>
     <p class="lede">A jurisdiction-by-jurisdiction record of proposals, moratoria, bans, and pending legislation across all 24 Maryland counties and Baltimore City — built from public filings, county records, and local reporting, and clearly marked by how confident we are in each claim. New this update: <a href="eo.html" style="color:var(--gold);text-decoration:underline;">Gov. Moore's Sept 23 executive order</a> creating a statewide data center review process.</p>
 
@@ -486,19 +528,19 @@
 <div class="stat-strip">
   <div class="stat-grid">
     <div class="stat-card">
-      <div class="num">17<span class="mono" style="font-size:16px;color:var(--mist);"> / 24</span></div>
+      <div class="num" id="stat-documented">—</div>
       <div class="label">Jurisdictions with documented activity — all 24 now individually profiled (see methodology)</div>
     </div>
     <div class="stat-card maroon">
-      <div class="num">1</div>
+      <div class="num" id="stat-bans">—</div>
       <div class="label">Permanent ban — Harford County (Jun 2026), legal durability contested</div>
     </div>
     <div class="stat-card amber">
-      <div class="num">14</div>
+      <div class="num" id="stat-pauses">—</div>
       <div class="label">Temporary pauses / moratoria in effect</div>
     </div>
     <div class="stat-card navy">
-      <div class="num">4</div>
+      <div class="num" id="stat-pilots">—</div>
       <div class="label">MDCGT pilot counties (Frederick, Montgomery, PG, Charles)</div>
     </div>
   </div>
@@ -506,317 +548,19 @@
 
 <main id="counties">
 
-  <section class="region">
-    <div class="section-head">
-      <h2>Western Maryland</h2>
-      <span class="count mono">3 jurisdictions · 0 active · 1 pause</span>
-    </div>
-    <div class="county-grid">
-
-      <a class="county-card-link" href="counties/garrett.html">
-      <div class="county-card severity-quiet">
-        <div class="county-name-row"><span class="county-name">Garrett</span></div>
-        <div class="chip-row"><span class="chip chip--outlined">No Activity Found</span></div>
-        <p class="county-note">Bears Mid-Atlantic Resiliency Link (MARL) transmission-line burden without hosting any facility.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/allegany.html">
-      <div class="county-card severity-quiet">
-        <div class="county-name-row"><span class="county-name">Allegany</span></div>
-        <div class="chip-row"><span class="chip chip--outlined">No Activity Found</span></div>
-        <p class="county-note">Also crossed by the MARL transmission line.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/washington.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Washington</span></div>
-        <div class="chip-row"><span class="chip chip--pause">12-Mo Moratorium</span></div>
-        <p class="county-note">Board of Commissioners voted 4-1 to pause new applications for 12 months, effective June 30, 2026 through June 30, 2027. Preemptive — no specific proposal named.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
+  <section class="board-controls" aria-label="Filter jurisdictions">
+    <input type="text" id="county-search" placeholder="Find your county or keyword (e.g., Prince George's, moratorium)..." />
+    <div class="filter-group">
+      <button class="filter-btn active" data-bucket="ALL">All (24)</button>
+      <button class="filter-btn" data-bucket="Temporary Pause">Temporary Pause</button>
+      <button class="filter-btn" data-bucket="Active Proposal">Active Proposal</button>
+      <button class="filter-btn" data-bucket="Permanent Ban">Permanent Ban</button>
+      <button class="filter-btn" data-bucket="Under Discussion">Under Discussion</button>
+      <button class="filter-btn" data-bucket="No Known Activity">No Known Activity</button>
     </div>
   </section>
 
-  <section class="region">
-    <div class="section-head">
-      <h2>Central Maryland — I&#8209;270 / I&#8209;95 Corridor</h2>
-      <span class="count mono">3 jurisdictions · 3 active · all pilot counties</span>
-    </div>
-    <div class="county-grid">
-
-      <a class="county-card-link" href="counties/frederick.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row">
-          <span class="county-name">Frederick</span>
-          <span class="pilot-star mono">PILOT</span>
-        </div>
-        <div class="chip-row">
-          <span class="chip chip--active">Active — Under Construction</span>
-          <span class="chip chip--pause">Pause Extended to 7/1/27</span>
-          <span class="chip chip--contested">$110M DRRA Rejected 9/14</span>
-        </div>
-        <p class="county-note">Quantum Frederick — 2.4GW, under construction. Fitzwater rejected a $110M community-benefits deal for the same campus over an 8-year zoning freeze, and extended the application pause to July 1, 2027, same day.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/montgomery.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row">
-          <span class="county-name">Montgomery</span>
-          <span class="pilot-star mono">PILOT</span>
-        </div>
-        <div class="chip-row">
-          <span class="chip chip--active">Active Proposal</span>
-          <span class="chip chip--pause">18-Month Moratorium</span>
-        </div>
-        <p class="county-note">Dickerson Data Center Campus, former coal-plant site on the Potomac. Council passed an 18-month moratorium 11&#8211;0 on Jul 28, 2026, plus a same-day companion zoning bill adding future limitations and safeguards.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/pg.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row">
-          <span class="county-name">Prince George's</span>
-          <span class="pilot-star mono">PILOT</span>
-        </div>
-        <div class="chip-row">
-          <span class="chip chip--active">Active Proposal</span>
-          <span class="chip chip--pause">2-Year Moratorium</span>
-        </div>
-        <p class="county-note">Landover Mall/Brightseat, Konterra, Brandywine. Longest moratorium in the state; LDR-155 is the presumptive off-ramp. Council Chair has said on record she'd prefer a full ban.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="region">
-    <div class="section-head">
-      <h2>Southern Maryland</h2>
-      <span class="count mono">3 jurisdictions · 2 active · 1 pilot county</span>
-    </div>
-    <div class="county-grid">
-
-      <a class="county-card-link" href="counties/calvert.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Calvert</span></div>
-        <div class="chip-row">
-          <span class="chip chip--active">Active Proposal</span>
-          <span class="chip chip--pause">6-Month Moratorium Enacted</span>
-        </div>
-        <p class="county-note"><b>Updated 9/1:</b> Natelli Holdings' "Appeal Digital Park" pending; AWS/Constellation withdrew Aug 4. Board of Commissioners unanimously enacted a 6-month moratorium Aug 18, effective Aug 28 — this page was stale for two weeks before today's correction.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/charles.html">
-      <div class="county-card severity-active">
-        <div class="county-name-row">
-          <span class="county-name">Charles</span>
-          <span class="pilot-star mono">PILOT</span>
-        </div>
-        <div class="chip-row">
-          <span class="chip chip--active">Active Proposal</span>
-          <span class="chip chip--contested">Contested — No Formal Pause</span>
-        </div>
-        <p class="county-note">TeraWulf/Newburg, tied to repowering the retired Morgantown plant with up to 1GW of gas. Zoning amendment sent back to the planning board twice; final Commission vote still not located as of 9/1/26.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/st-marys.html">
-      <div class="county-card severity-active">
-        <div class="county-name-row"><span class="county-name">St. Mary's</span></div>
-        <div class="chip-row">
-          <span class="chip chip--outlined">No Landed Proposal</span>
-          <span class="chip chip--verified">Confirmed On Record</span>
-        </div>
-        <p class="county-note">Named alongside Calvert and Charles, but confirmed to have zero proposals. The real reason: unlike its neighbors, St. Mary's lacks the power infrastructure that made Calvert and Charles attractive to developers in the first place.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="region">
-    <div class="section-head">
-      <h2>Baltimore Region</h2>
-      <span class="count mono">6 jurisdictions · 1 active · 1 ban · 5 pauses</span>
-    </div>
-    <div class="county-grid">
-
-      <a class="county-card-link" href="counties/baltimore-county.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Baltimore County</span></div>
-        <div class="chip-row">
-          <span class="chip chip--active">Active Proposal</span>
-          <span class="chip chip--pause">Extended to 12/31/27</span>
-        </div>
-        <p class="county-note">Woodlawn, 42-acre/150MW proposal. Council voted unanimously Sept 22 to extend the moratorium to Dec 31, 2027 — resolved, though the original sponsor still calls the timing premature.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/baltimore-city.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Baltimore City</span></div>
-        <div class="chip-row">
-          <span class="chip chip--pause">1-Yr Pause Enacted</span>
-          <span class="chip chip--contested">Tied to Delayed State Report</span>
-        </div>
-        <p class="county-note">No single named proposal — traces to a BGE transmission line project at the Baltimore Peninsula. Timed explicitly against the state impact report now confirmed delayed.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/harford.html">
-      <div class="county-card severity-ban">
-        <div class="county-name-row"><span class="county-name">Harford</span></div>
-        <div class="chip-row">
-          <span class="chip chip--ban">Permanent Ban</span>
-          <span class="chip chip--contested">Legal Durability Contested</span>
-        </div>
-        <p class="county-note">First permanent data center ban in Maryland (7&#8211;0, Jun 2026) — preemptive, no named project. The Baltimore Sun's own reporting is headlined "the law might not hold up"; even supporters have flagged its language as legally vulnerable.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/carroll.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Carroll</span></div>
-        <div class="chip-row"><span class="chip chip--pause">1-Yr Moratorium</span></div>
-        <p class="county-note">Enacted Feb 19, 2026 — among the earliest county actions statewide. No specific named proposal. Crossed by the Maryland Piedmont Reliability Project transmission line.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/howard.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Howard</span></div>
-        <div class="chip-row"><span class="chip chip--pause">17-Mo Moratorium</span></div>
-        <p class="county-note">S.M.A.R.T. Siting Act (CB31-2026), passed unanimously — preemptive, no named project. Task force now being staffed to write the rules before any proposal arrives.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/anne-arundel.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Anne Arundel</span></div>
-        <div class="chip-row">
-          <span class="chip chip--pause">15-Mo Moratorium, 9/22</span>
-          <span class="chip chip--verified">Existing Fed/Defense Cluster</span>
-        </div>
-        <p class="county-note"><b>New this update:</b> Council unanimously passed a 15-month moratorium Sept 22, after a stronger outright-ban bill was set aside. Also hosts pre-existing federal/defense data center infrastructure near Fort Meade — a different category from the commercial fight.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="region">
-    <div class="section-head">
-      <h2>Eastern Shore &amp; Upper Bay</h2>
-      <span class="count mono">9 jurisdictions · 1 contested proposal · 4 pauses · 1 ordinance</span>
-    </div>
-    <div class="county-grid">
-
-      <a class="county-card-link" href="counties/queen-annes.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Queen Anne's</span></div>
-        <div class="chip-row"><span class="chip chip--pause">12-Mo Moratorium</span></div>
-        <p class="county-note">Approved June 4, 2026, effective immediately. Preventative — no specific named proposal.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/cecil.html">
-      <div class="county-card severity-quiet">
-        <div class="county-name-row"><span class="county-name">Cecil</span></div>
-        <div class="chip-row"><span class="chip chip--outlined">No Activity Found</span></div>
-        <p class="county-note muted">No documented proposal, pause, or ban in current sources.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/kent.html">
-      <div class="county-card severity-active">
-        <div class="county-name-row"><span class="county-name">Kent</span></div>
-        <div class="chip-row"><span class="chip chip--verified">Zoning Ordinance Enacted</span></div>
-        <p class="county-note"><b>New this update:</b> Skipped a moratorium and went straight to a permanent zoning ordinance restricting data centers to industrial districts. No proposal on the books — officials confirm this was preemptive.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/caroline.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Caroline</span></div>
-        <div class="chip-row">
-          <span class="chip chip--pause">County Moratorium</span>
-          <span class="chip chip--contested">Federalsburg: Live Proposal</span>
-        </div>
-        <p class="county-note"><b>New this update:</b> County-level 1-yr moratorium covers unincorporated land only — Federalsburg, an incorporated town, is where the real proposal sits: a farmland data center near a Chesapeake sturgeon spawning site, met with the town's own 3-year pause.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/talbot.html">
-      <div class="county-card severity-quiet">
-        <div class="county-name-row"><span class="county-name">Talbot</span></div>
-        <div class="chip-row"><span class="chip chip--outlined">No Activity Found</span></div>
-        <p class="county-note">TeraWulf — the developer behind Charles County's Newburg proposal — is headquartered in Easton. A corporate HQ, not a proposal site. Local advocates have called for a preemptive moratorium; none enacted.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/dorchester.html">
-      <div class="county-card severity-quiet">
-        <div class="county-name-row"><span class="county-name">Dorchester</span></div>
-        <div class="chip-row"><span class="chip chip--outlined">Considering — Not Enacted</span></div>
-        <p class="county-note muted">Council has discussed regulating proactively and weighing a pause alongside Wicomico, but no enactment confirmed.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/wicomico.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Wicomico</span></div>
-        <div class="chip-row"><span class="chip chip--pause">Moratorium, ~1 Yr</span></div>
-        <p class="county-note"><b>New this update:</b> Reported adopted around Aug 6, 2026, alongside Federalsburg's action. Salisbury separately weighing its own review process. Exact terms not yet confirmed from a primary source.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/somerset.html">
-      <div class="county-card severity-quiet">
-        <div class="county-name-row"><span class="county-name">Somerset</span></div>
-        <div class="chip-row"><span class="chip chip--outlined">Recommended, Not Confirmed Passed</span></div>
-        <p class="county-note muted">No data center proposed, per county economic development office. A moratorium has been recommended but no vote confirmed.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-      <a class="county-card-link" href="counties/worcester.html">
-      <div class="county-card severity-pause">
-        <div class="county-name-row"><span class="county-name">Worcester</span></div>
-        <div class="chip-row"><span class="chip chip--pause">12-Mo Moratorium</span></div>
-        <p class="county-note"><b>New this update:</b> Resolution 26-18 (Jul 21, 2026) pauses both data centers and cable landing stations countywide. Pocomoke City separately passed its own 1-yr pause Sept 28 — also preemptive.</p>
-        <div class="card-view-link">View full profile</div>
-      </div>
-      </a>
-
-    </div>
-  </section>
+  <div id="board-container">Loading Maryland jurisdictions...</div>
 
   <div class="callout">
     <div class="eyebrow mono">Cross-Cutting Pattern — Assessment</div>
@@ -843,10 +587,11 @@
       <b>Sources:</b> Southern Maryland Chronicle · Bay Journal · Maryland Matters · CBS Baltimore · The Baltimore Banner · Baltimore Sun · Route Fifty · Maryland Reporter · county government sites
     </div>
     <div>
-      Board dated 2026-09-30 — all 24 Maryland jurisdictions now have individual profiles. See also the new <a href="eo.html" style="color:#D7DEEA;text-decoration:underline;">Sept 23 executive order</a> page.
+      Board dated <span id="footer-updated">2026-12-06</span> — all 24 Maryland jurisdictions now have individual profiles. See also the new <a href="eo.html" style="color:#D7DEEA;text-decoration:underline;">Sept 23 executive order</a> page.
     </div>
   </div>
 </footer>
 
+<script src="./js/board.js"></script>
 </body>
 </html>
