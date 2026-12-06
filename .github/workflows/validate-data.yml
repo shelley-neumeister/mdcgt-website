@@ -1,6 +1,10 @@
 name: Validate MDCGT County Data
 
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'data/counties.json'
   pull_request:
     paths:
       - "data/counties.json"
