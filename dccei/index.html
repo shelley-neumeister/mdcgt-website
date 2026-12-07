@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DCCEI — Data Center Community Capacity &amp; Exchange Index | MDCGT</title>
+  <title>DCCEI Basic-Needs Scorecard Calculator | MDCGT</title>
   <style>
     :root {
       --bg: #f6f8f7;
@@ -11,471 +11,781 @@
       --ink: #1a2426;
       --muted: #4e5d60;
       --navy: #143642;
+      --navy-deep: #0e2730;
       --teal: #0f6e6e;
-      --brass: #9e7428;
+      --brass: #a67c2e;
       --border: #d2dcdc;
       --extractive: #9b2c2c;
       --extractive-bg: #fff5f5;
+      --extractive-border: #feb2b2;
       --mixed: #975a16;
       --mixed-bg: #fffff0;
+      --mixed-border: #fbd38d;
       --generative: #22543d;
       --generative-bg: #f0fff4;
+      --generative-border: #9ae6b4;
       --unknown: #4a5568;
       --unknown-bg: #edf2f7;
+      --unknown-border: #cbd5e0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
-      padding: 2rem 1rem 4rem;
+      line-height: 1.5;
     }
-    .container { max-width: 1020px; margin: 0 auto; }
-    header {
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    /* Site Header matching MDCGT */
+    header.site {
+      background: var(--navy-deep);
+      color: #ffffff;
+      border-bottom: 3px solid var(--brass);
+      padding: 0.9rem 1.5rem;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .wordmark { display: flex; align-items: center; gap: 0.65rem; }
+    .wordmark .name { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; color: #ffffff; }
+    .wordmark .sub { font-size: 0.78rem; color: #a7c4c9; }
+    nav.primary { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    nav.primary a {
+      color: #d8e6e8;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    nav.primary a:hover, nav.primary a.active { color: #ffffff; text-decoration: underline; }
+
+    /* Hero Banner matching Google Sites header */
+    .hero-banner {
       background: var(--navy);
       color: #ffffff;
-      padding: 2rem;
-      border-radius: 8px;
-      margin-bottom: 1.75rem;
-      border-bottom: 4px solid var(--brass);
+      padding: 2rem 1.5rem 1.75rem;
+      border-bottom: 1px solid #234c5b;
     }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
     .eyebrow {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #8fd3d3;
+      font-size: 0.74rem;
       font-weight: 700;
-      margin-bottom: 0.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8fd3d3;
+      margin-bottom: 0.35rem;
     }
-    header h1 { font-size: 1.85rem; line-height: 1.2; margin-bottom: 0.5rem; }
-    header p { color: #d8e6e8; font-size: 0.98rem; max-width: 780px; }
-    .nav-crumb {
-      margin-bottom: 1rem;
-      font-size: 0.88rem;
+    .hero-banner h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
     }
-    .nav-crumb a { color: var(--teal); text-decoration: none; font-weight: 600; }
-    .nav-crumb a:hover { text-decoration: underline; }
+    .hero-banner p {
+      color: #d8e6e8;
+      font-size: 0.96rem;
+      max-width: 760px;
+      margin-bottom: 1.1rem;
+    }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn-primary {
+      background: var(--teal);
+      border-color: #169494;
+    }
+    .btn-primary:hover { background: #138282; }
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: #9ae6b4;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 1.5rem auto 3.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .container { grid-template-columns: 1fr; }
+    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
     }
-    h2 {
-      font-size: 1.22rem;
+    .section-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+    .card h2 {
+      font-size: 1.08rem;
       color: var(--navy);
-      margin-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.25rem;
+    .helper-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
     }
-    .flow-row {
-      display: grid;
-      grid-template-columns: 1.3fr 1.6fr 0.9fr;
-      gap: 0.75rem;
-      align-items: center;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid #ebf0f0;
-    }
-    .flow-row:last-child { border-bottom: none; }
-    .flow-title { font-weight: 700; color: var(--navy); font-size: 0.96rem; }
-    .flow-desc { font-size: 0.84rem; color: var(--muted); }
-    select {
+
+    /* Benchmark Preset Cards */
+    .preset-card {
       width: 100%;
-      padding: 0.45rem 0.5rem;
+      text-align: left;
+      background: #f9fbfb;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 0.65rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .preset-card:hover, .preset-card.selected {
+      border-color: var(--teal);
+      background: #eef6f6;
+    }
+    .preset-title { font-weight: 700; font-size: 0.88rem; color: var(--navy); }
+    .preset-sub { font-size: 0.77rem; color: var(--muted); margin-top: 0.15rem; }
+    .score-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-low { background: var(--extractive-bg); color: var(--extractive); border: 1px solid var(--extractive-border); }
+    .pill-mid { background: var(--mixed-bg); color: var(--mixed); border: 1px solid var(--mixed-border); }
+    .pill-high { background: var(--generative-bg); color: var(--generative); border: 1px solid var(--generative-border); }
+
+    /* Metadata Inputs */
+    .field-group { margin-bottom: 0.75rem; }
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .field-group input, .field-group select {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
       border: 1px solid #b8c7c7;
       border-radius: 5px;
-      font-size: 0.88rem;
-      background: #fff;
+      font-size: 0.85rem;
       color: var(--ink);
+      background: #ffffff;
     }
-    .result-box {
-      background: #f2f7f7;
-      border-left: 4px solid var(--teal);
-      padding: 1.25rem;
-      border-radius: 6px;
-      margin-top: 1rem;
+
+    /* Sticky Live Diagnostic Output */
+    .sticky-scorecard {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 14px rgba(20, 54, 66, 0.08);
+    }
+    .scorecard-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
     }
     .tier-badge {
       display: inline-block;
       padding: 0.25rem 0.65rem;
       border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      font-weight: 800;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 0.5rem;
     }
-    .tier-generative { background: var(--generative-bg); color: var(--generative); border: 1px solid #9ae6b4; }
-    .tier-mixed { background: var(--mixed-bg); color: var(--mixed); border: 1px solid #fbd38d; }
-    .tier-extractive { background: var(--extractive-bg); color: var(--extractive); border: 1px solid #feb2b2; }
-    .tier-unknown { background: var(--unknown-bg); color: var(--unknown); border: 1px solid #cbd5e0; }
-    .gate-list { list-style: none; margin-top: 0.5rem; }
-    .gate-list li {
-      padding: 0.55rem 0;
-      border-bottom: 1px solid #ebf0f0;
-      font-size: 0.9rem;
-      display: flex;
-      gap: 0.6rem;
-      align-items: flex-start;
-    }
-    .gate-list li:last-child { border-bottom: none; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-    th {
-      background: var(--navy);
-      color: #fff;
-      text-align: left;
-      padding: 0.6rem;
-    }
-    td {
-      padding: 0.6rem;
-      border: 1px solid var(--border);
-      vertical-align: top;
-    }
-    tr:nth-child(even) td { background: #f9fbfb; }
-    .preset-bar {
+    .tier-generative { background: var(--generative-bg); color: var(--generative); border: 1px solid var(--generative-border); }
+    .tier-mixed { background: var(--mixed-bg); color: var(--mixed); border: 1px solid var(--mixed-border); }
+    .tier-extractive { background: var(--extractive-bg); color: var(--extractive); border: 1px solid var(--extractive-border); }
+    .tier-unknown { background: var(--unknown-bg); color: var(--unknown); border: 1px solid var(--unknown-border); }
+    .metrics-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    button.preset-btn {
-      background: #eef4f4;
-      border: 1px solid #b8c7c7;
+      gap: 1rem;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--navy);
-      padding: 0.4rem 0.75rem;
-      border-radius: 5px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
     }
-    button.preset-btn:hover { background: #dce8e8; }
-    footer {
-      text-align: center;
+    .gate-alert {
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 5px;
+      background: #fffaf0;
+      border-left: 3px solid var(--brass);
+      font-size: 0.81rem;
+      color: var(--ink);
+    }
+
+    /* 6-Flow Interactive Rows */
+    .flow-item {
+      border: 1px solid #e1e8e8;
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      background: #fcfdfd;
+    }
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .flow-name { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+    .flow-select {
+      padding: 0.38rem 0.55rem;
+      border: 1px solid #9fb3b3;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--ink);
+      min-width: 215px;
+    }
+    .flow-rubric-note {
       font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 2rem;
+      margin-top: 0.25rem;
+    }
+
+    /* 5 Red-Flag Gates */
+    .gate-grid { display: grid; gap: 0.55rem; }
+    .gate-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #e1e8e8;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+    .gate-row input { margin-top: 0.2rem; }
+
+    /* Reference Matrix Table */
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 0.5rem; }
+    th { background: var(--navy); color: #ffffff; text-align: left; padding: 0.55rem; }
+    td { padding: 0.55rem; border: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: #f9fbfb; }
+
+    @media print {
+      header.site, .action-bar, .preset-sidebar, .no-print { display: none !important; }
+      .container { display: block; margin: 0; padding: 0; }
+      .sticky-scorecard { position: static; box-shadow: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav class="nav-crumb"><a href="index.html">&larr; Back to Maryland Data Center Growth Tracker (MDCGT)</a></nav>
-    <header>
-      <div class="eyebrow">Evaluation Framework &bull; Replaces Legacy CDI Rubric</div>
-      <h1>Data Center Community Capacity &amp; Exchange Index (DCCEI)</h1>
+  <header class="site">
+    <div class="header-inner">
+      <div class="wordmark">
+        <div>
+          <div class="name">MDCGT</div>
+          <div class="sub">Maryland Data Center Governance Tracker</div>
+        </div>
+      </div>
+      <nav class="primary">
+        <a href="../about.html">About</a>
+        <a href="../about.html#methodology">Methodology</a>
+        <a href="../index.html#counties">Counties</a>
+        <a href="../grid.html">Grid &amp; FERC</a>
+        <a href="../eo.html">Executive Order</a>
+        <a href="../dccei/" class="active">DCCEI</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="eyebrow mono">DCCEI Framework &bull; Material Household Security</div>
+      <h1>Basic-Needs Scorecard Calculator</h1>
       <p>
-        A six-flow evaluation matrix and rapid red-flag diagnostic to assess whether hyperscale AI infrastructure operates as a
-        <strong>Generative</strong>, <strong>Mixed / Compensatory</strong>, <strong>Extractive</strong>, or <strong>Unknown (Opaque)</strong> exchange.
+        Data Center Community Capacity &amp; Exchange Index &mdash; Evaluating whether infrastructure and AI investments convert capital into durable household stability or extract from the local commons.
       </p>
-    </header>
+      <div class="action-bar">
+        <button type="button" class="btn" onclick="resetScorecard()">&#8634; Reset</button>
+        <button type="button" class="btn btn-primary" onclick="copySummary()">&#128203; Copy Summary</button>
+        <button type="button" class="btn" onclick="window.print()">&#128424; Print / PDF</button>
+        <span id="copy-feedback" class="copy-feedback">Summary copied to clipboard!</span>
+      </div>
+    </div>
+  </section>
 
-    <div class="grid-2">
-      <!-- Interactive Scorecard Calculator -->
+  <main class="container">
+    <!-- Left Sidebar: Benchmark Presets & Proposal Metadata -->
+    <aside class="preset-sidebar">
       <section class="card">
-        <h2>Interactive 6-Flow Scorecard Calculator</h2>
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.75rem;">
-          Load a reference case or score each flow from <strong>-2</strong> (Extractive) to <strong>+2</strong> (Generative), or <strong>U</strong> if blocked by NDAs.
+        <div class="section-kicker mono">Compare Local &amp; Regional Benchmark Presets</div>
+        <h2>Load a Baseline Case Study</h2>
+        <p class="helper-text">
+          Contrast extractive deployments and subsidy-heavy mega-projects against a generative basic-needs exchange.
         </p>
-        <div class="preset-bar">
-          <button type="button" class="preset-btn" onclick="loadPreset('konterra')">Konterra 1 (Laurel)</button>
-          <button type="button" class="preset-btn" onclick="loadPreset('quantum')">Quantum Frederick</button>
-          <button type="button" class="preset-btn" onclick="loadPreset('memphis')">Memphis Colossus</button>
-          <button type="button" class="preset-btn" onclick="loadPreset('generative')">Model Generative CBA</button>
+
+        <button type="button" class="preset-card" id="preset-unregulated" onclick="applyPreset('unregulated')">
+          <div>
+            <div class="preset-title">Unregulated PJM Hyperscale</div>
+            <div class="preset-sub">Landover 820MW / Ratepayer Exposure</div>
+          </div>
+          <span class="score-pill pill-low mono">1/10</span>
+        </button>
+
+        <button type="button" class="preset-card" id="preset-sphere" onclick="applyPreset('sphere')">
+          <div>
+            <div class="preset-title">Sphere at National Harbor</div>
+            <div class="preset-sub">Subsidy-Heavy Entertainment Extraction</div>
+          </div>
+          <span class="score-pill pill-mid mono">2/10</span>
+        </button>
+
+        <button type="button" class="preset-card" id="preset-generative" onclick="applyPreset('generative')">
+          <div>
+            <div class="preset-title">CBA-Bound Generative Campus</div>
+            <div class="preset-sub">Morgan CARES + UMD Quantum Standard</div>
+          </div>
+          <span class="score-pill pill-high mono">10/10</span>
+        </button>
+
+        <button type="button" class="preset-card" id="preset-konterra" onclick="applyPreset('konterra')">
+          <div>
+            <div class="preset-title">Konterra 1 (Laurel, MD)</div>
+            <div class="preset-sub">CR-066-2026 Moratorium / Patuxent Watch</div>
+          </div>
+          <span class="score-pill pill-low mono">U / Opaque</span>
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="section-kicker mono">Proposal &amp; Jurisdiction Metadata</div>
+        <h2>Project Context</h2>
+        <div class="field-group">
+          <label for="meta-name">Project / Proposal Name</label>
+          <input type="text" id="meta-name" placeholder="e.g., Konterra 1 / Quantum Frederick" oninput="updateScorecard()" />
         </div>
+        <div class="field-group">
+          <label for="meta-jurisdiction">County / Jurisdiction</label>
+          <input type="text" id="meta-jurisdiction" placeholder="e.g., Prince George's County, MD" oninput="updateScorecard()" />
+        </div>
+        <div class="field-group">
+          <label for="meta-mw">Planned Capacity (MW) &amp; Cooling</label>
+          <input type="text" id="meta-mw" placeholder="e.g., 180 MW / Closed-Loop" oninput="updateScorecard()" />
+        </div>
+      </section>
+    </aside>
 
-        <div id="flows-container">
-          <div class="flow-row">
-            <div>
-              <div class="flow-title">1. Government &amp; Governance</div>
-              <div class="flow-desc">Pre-build disclosure, binding CBA/CBO, no NDAs</div>
-            </div>
-            <div class="flow-desc" id="desc-gov">Select rating</div>
-            <select id="score-gov" onchange="calculateDCCEI()">
-              <option value="U">U (Unknown / NDA)</option>
-              <option value="-2">-2 (Extractive)</option>
-              <option value="-1">-1 (Weak)</option>
-              <option value="0" selected>0 (Mixed / Standard)</option>
-              <option value="1">+1 (Strong)</option>
-              <option value="2">+2 (Generative)</option>
-            </select>
-          </div>
-
-          <div class="flow-row">
-            <div>
-              <div class="flow-title">2. Industry &amp; Economic Value</div>
-              <div class="flow-desc">Local procurement, open compute grants, permanent jobs</div>
-            </div>
-            <div class="flow-desc" id="desc-ind">Select rating</div>
-            <select id="score-ind" onchange="calculateDCCEI()">
-              <option value="U">U (Unknown / NDA)</option>
-              <option value="-2">-2 (Extractive)</option>
-              <option value="-1">-1 (Weak)</option>
-              <option value="0" selected>0 (Mixed / Standard)</option>
-              <option value="1">+1 (Strong)</option>
-              <option value="2">+2 (Generative)</option>
-            </select>
-          </div>
-
-          <div class="flow-row">
-            <div>
-              <div class="flow-title">3. Community &amp; Health</div>
-              <div class="flow-desc">EJ protections, public air/noise telemetry, health fund</div>
-            </div>
-            <div class="flow-desc" id="desc-com">Select rating</div>
-            <select id="score-com" onchange="calculateDCCEI()">
-              <option value="U">U (Unknown / NDA)</option>
-              <option value="-2">-2 (Extractive)</option>
-              <option value="-1">-1 (Weak)</option>
-              <option value="0" selected>0 (Mixed / Standard)</option>
-              <option value="1">+1 (Strong)</option>
-              <option value="2">+2 (Generative)</option>
-            </select>
-          </div>
-
-          <div class="flow-row">
-            <div>
-              <div class="flow-title">4. Fiscal &amp; Tax</div>
-              <div class="flow-desc">No unrecovered PILOT/TIFs, clawbacks, ratepayer shield</div>
-            </div>
-            <div class="flow-desc" id="desc-fis">Select rating</div>
-            <select id="score-fis" onchange="calculateDCCEI()">
-              <option value="U">U (Unknown / NDA)</option>
-              <option value="-2">-2 (Extractive)</option>
-              <option value="-1">-1 (Weak)</option>
-              <option value="0" selected>0 (Mixed / Standard)</option>
-              <option value="1">+1 (Strong)</option>
-              <option value="2">+2 (Generative)</option>
-            </select>
-          </div>
-
-          <div class="flow-row">
-            <div>
-              <div class="flow-title">5. Environmental &amp; Grid</div>
-              <div class="flow-desc">Zero-potable cooling, 24/7 carbon-free + BESS, interruptible</div>
-            </div>
-            <div class="flow-desc" id="desc-env">Select rating</div>
-            <select id="score-env" onchange="calculateDCCEI()">
-              <option value="U">U (Unknown / NDA)</option>
-              <option value="-2">-2 (Extractive)</option>
-              <option value="-1">-1 (Weak)</option>
-              <option value="0" selected>0 (Mixed / Standard)</option>
-              <option value="1">+1 (Strong)</option>
-              <option value="2">+2 (Generative)</option>
-            </select>
-          </div>
-
-          <div class="flow-row">
-            <div>
-              <div class="flow-title">6. Education &amp; Workforce</div>
-              <div class="flow-desc">Accredited AI/grid/CTE pipelines, paid apprenticeships, PLAs</div>
-            </div>
-            <div class="flow-desc" id="desc-edu">Select rating</div>
-            <select id="score-edu" onchange="calculateDCCEI()">
-              <option value="U">U (Unknown / NDA)</option>
-              <option value="-2">-2 (Extractive)</option>
-              <option value="-1">-1 (Weak)</option>
-              <option value="0" selected>0 (Mixed / Standard)</option>
-              <option value="1">+1 (Strong)</option>
-              <option value="2">+2 (Generative)</option>
-            </select>
+    <!-- Right Main Panel: Sticky Live Diagnostic + 6-Flow Rubric + 5 Gates -->
+    <div>
+      <div class="sticky-scorecard" id="live-result-card">
+        <div class="scorecard-top">
+          <span class="tier-badge tier-mixed" id="tier-badge">Mixed / Compensatory Exchange</span>
+          <div class="metrics-strip mono">
+            <span id="basic-needs-index">Basic-Needs Index: 5 / 10</span>
+            <span id="net-raw-score">6-Flow Net: 0 / +12</span>
+            <span id="unknown-count">Unknowns (U): 0</span>
           </div>
         </div>
+        <p style="font-size:0.86rem; color:var(--ink);" id="tier-explanation">
+          Select a benchmark preset on the left or adjust any of the six flow ratings below to evaluate household security and community reciprocity.
+        </p>
+        <div class="gate-alert" id="gate-warning-box">
+          <strong>Red-Flag Gate Check:</strong> 0 of 5 binding statutory/CBA gates verified. Check applicable gates below to confirm enforceability.
+        </div>
+      </div>
 
-        <div class="result-box" id="dccei-output">
-          <div class="tier-badge tier-mixed" id="tier-badge">Mixed / Compensatory Exchange</div>
-          <div style="font-weight:700; font-size:1.05rem; margin-bottom:0.35rem;" id="score-summary">Net Score: 0 / +12 &bull; Unknowns (U): 0</div>
-          <p style="font-size:0.88rem; color:var(--ink);" id="tier-explanation">
-            Balanced baseline without binding generative commitments or severe unmitigated externalization.
-          </p>
+      <section class="card">
+        <div class="section-kicker mono">6-Flow Material Household Security Rubric</div>
+        <h2>Score Each System Flow (-2 to +2, or U for NDA/Sealed)</h2>
+        <p class="helper-text">
+          Every domain evaluates whether a proposal strengthens household stability (utility rates, clean water, school funding, local jobs) or shifts costs onto residents.
+        </p>
+
+        <div id="flows-list">
+          <div class="flow-item">
+            <div class="flow-header">
+              <span class="flow-name">1. Government &amp; Governance</span>
+              <select class="flow-select" id="flow-gov" onchange="updateScorecard()">
+                <option value="U">U &mdash; Unknown / NDA Sealed</option>
+                <option value="-2">-2 &mdash; Fast-tracked / Preempts local rules</option>
+                <option value="-1">-1 &mdash; Minimal notice / Weak oversight</option>
+                <option value="0" selected>0 &mdash; Standard permitting / Reactive pledges</option>
+                <option value="1">+1 &mdash; Pre-build disclosure &amp; EO 2026.16 review</option>
+                <option value="2">+2 &mdash; Binding CBA/CBO + Community Oversight Board</option>
+              </select>
+            </div>
+            <div class="flow-rubric-note" id="note-gov">Standard municipal permitting followed by reactive ordinances or voluntary pledges.</div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-header">
+              <span class="flow-name">2. Industry &amp; Economic Value</span>
+              <select class="flow-select" id="flow-ind" onchange="updateScorecard()">
+                <option value="U">U &mdash; Unknown / Undisclosed</option>
+                <option value="-2">-2 &mdash; Pure compute/capital extraction</option>
+                <option value="-1">-1 &mdash; Lean permanent staff / No local ties</option>
+                <option value="0" selected>0 &mdash; Short-term construction / Isolated ops</option>
+                <option value="1">+1 &mdash; Local vendor quotas &amp; HBCU research ties</option>
+                <option value="2">+2 &mdash; Co-located innovation hub + open compute grants</option>
+              </select>
+            </div>
+            <div class="flow-rubric-note" id="note-ind">Short-term construction boom and brownfield cleanup, but permanent operations remain isolated.</div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-header">
+              <span class="flow-name">3. Community &amp; Health</span>
+              <select class="flow-select" id="flow-com" onchange="updateScorecard()">
+                <option value="U">U &mdash; Unknown / No baseline study</option>
+                <option value="-2">-2 &mdash; Sited in EJ tract / Unmitigated air &amp; noise</option>
+                <option value="-1">-1 &mdash; Conditional buyouts / Reactive offsets</option>
+                <option value="0" selected>0 &mdash; One-off donations after friction</option>
+                <option value="1">+1 &mdash; Public perimeter telemetry &amp; noise ceilings</option>
+                <option value="2">+2 &mdash; Pre-build technical counsel + community health fund</option>
+              </select>
+            </div>
+            <div class="flow-rubric-note" id="note-com">One-off charitable donations or consumer discounts offered after friction arises.</div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-header">
+              <span class="flow-name">4. Fiscal &amp; Tax (Household Bill &amp; School Shield)</span>
+              <select class="flow-select" id="flow-fis" onchange="updateScorecard()">
+                <option value="U">U &mdash; Unknown / Tax &amp; tariff terms sealed</option>
+                <option value="-2">-2 &mdash; Uncapped TIF/PILOT + socialized grid costs</option>
+                <option value="-1">-1 &mdash; Tax exemptions with zero clawbacks</option>
+                <option value="0" selected>0 &mdash; Standard property tax / Capped sharing</option>
+                <option value="1">+1 &mdash; Full tax parity + PSC ratepayer ring-fencing</option>
+                <option value="2">+2 &mdash; Revenue guarantees + clawbacks + exit-fee bond</option>
+              </select>
+            </div>
+            <div class="flow-rubric-note" id="note-fis">Full property tax paid (no PILOT), or partial revenue-sharing capped at a small fraction of capital.</div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-header">
+              <span class="flow-name">5. Environmental &amp; Grid</span>
+              <select class="flow-select" id="flow-env" onchange="updateScorecard()">
+                <option value="U">U &mdash; Unknown / WUE, PUE &amp; fuel withheld</option>
+                <option value="-2">-2 &mdash; Unpermitted gas/diesel + potable aquifer draw</option>
+                <option value="-1">-1 &mdash; High carbon intensity / Grid congestion risk</option>
+                <option value="0" selected>0 &mdash; Distant offsets / Greywater + fossil backup</option>
+                <option value="1">+1 &mdash; Non-potable cooling + clean power procurement</option>
+                <option value="2">+2 &mdash; Zero-water closed-loop + 24/7 clean + on-site BESS</option>
+              </select>
+            </div>
+            <div class="flow-rubric-note" id="note-env">Net-zero pledges relying on distant offsets, or greywater recycling paired with fossil backup.</div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-header">
+              <span class="flow-name">6. Education &amp; Workforce</span>
+              <select class="flow-select" id="flow-edu" onchange="updateScorecard()">
+                <option value="U">U &mdash; Unknown / Vague hiring pledges</option>
+                <option value="-2">-2 &mdash; Zero school investment / Out-of-market hiring</option>
+                <option value="-1">-1 &mdash; Non-binding job estimates only</option>
+                <option value="0" selected>0 &mdash; One-time school equipment/HVAC grant</option>
+                <option value="1">+1 &mdash; Paid local apprenticeships &amp; PLA wages</option>
+                <option value="2">+2 &mdash; Multi-year HBCU/CTE AI &amp; grid pipelines + fellowships</option>
+              </select>
+            </div>
+            <div class="flow-rubric-note" id="note-edu">One-time philanthropic grants for deferred school maintenance without curriculum ties.</div>
+          </div>
         </div>
       </section>
 
-      <!-- 5 Red-Flag Litmus Gates -->
       <section class="card">
-        <h2>Rapid Triage: The 5 Red-Flag Litmus Gates</h2>
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.5rem;">
-          Check these five binary CBA/CBO benchmarks before approving zoning, air, or water permits:
-        </p>
-        <ul class="gate-list">
-          <li>
-            <input type="checkbox" id="g1" onchange="calculateDCCEI()" />
-            <label for="g1"><strong>1. Sequence Gate:</strong> Public disclosure and an enforceable CBA/CBO finalized <em>before</em> zoning, air, or water permits are granted.</label>
-          </li>
-          <li>
-            <input type="checkbox" id="g2" onchange="calculateDCCEI()" />
-            <label for="g2"><strong>2. Power &amp; Air Gate:</strong> Backed by 100% carbon-free power and on-site battery storage (BESS), with zero continuous fossil-fuel peaking turbines.</label>
-          </li>
-          <li>
-            <input type="checkbox" id="g3" onchange="calculateDCCEI()" />
-            <label for="g3"><strong>3. Water &amp; Ratepayer Gate:</strong> Non-potable/closed-loop cooling (WUE near 0) and utility transmission upgrades legally ring-fenced from residential electric bills.</label>
-          </li>
-          <li>
-            <input type="checkbox" id="g4" onchange="calculateDCCEI()" />
-            <label for="g4"><strong>4. Enforceability Gate:</strong> Commitments backed by municipal ordinance, performance bonds/Letters of Credit, and automatic tax clawbacks.</label>
-          </li>
-          <li>
-            <input type="checkbox" id="g5" onchange="calculateDCCEI()" />
-            <label for="g5"><strong>5. Transparency Gate:</strong> Zero NDAs shielding water, power, or tax terms; continuous public air, noise, and energy telemetry (PUE/WUE).</label>
-          </li>
-        </ul>
-        <div style="margin-top:1rem; padding:0.85rem; background:#f9fbfb; border:1px solid var(--border); border-radius:6px; font-size:0.84rem;">
-          <strong>Diagnostic Rule:</strong>
-          <ul style="padding-left:1.1rem; margin-top:0.35rem; color:var(--muted);">
-            <li><strong>Unknown / Opaque:</strong> &ge; 2 Unknown (U) domains.</li>
-            <li><strong>Generative Exchange:</strong> +7 to +12 total, with no domain below 0.</li>
-            <li><strong>Mixed / Compensatory:</strong> -2 to +6 total.</li>
-            <li><strong>Extractive Exchange:</strong> -12 to -3 total, or -2 on Environmental/Governance with no binding CBA.</li>
-          </ul>
+        <div class="section-kicker mono">Rapid Triage &bull; Binding CBA / CBO Litmus Tests</div>
+        <h2>The 5 Statutory Red-Flag Gates</h2>
+        <div class="gate-grid">
+          <label class="gate-row">
+            <input type="checkbox" id="gate-1" onchange="updateScorecard()" />
+            <span><strong>1. Sequence Gate:</strong> Public disclosure and an enforceable CBA/CBO finalized <em>before</em> zoning, air, or water permits are granted.</span>
+          </label>
+          <label class="gate-row">
+            <input type="checkbox" id="gate-2" onchange="updateScorecard()" />
+            <span><strong>2. Power &amp; Air Gate:</strong> Backed by 100% carbon-free power and on-site battery storage (BESS), with zero continuous fossil-fuel peaking turbines.</span>
+          </label>
+          <label class="gate-row">
+            <input type="checkbox" id="gate-3" onchange="updateScorecard()" />
+            <span><strong>3. Water &amp; Ratepayer Gate:</strong> Non-potable/closed-loop cooling (WUE near 0) and utility transmission upgrades legally ring-fenced from residential electric bills.</span>
+          </label>
+          <label class="gate-row">
+            <input type="checkbox" id="gate-4" onchange="updateScorecard()" />
+            <span><strong>4. Enforceability Gate:</strong> Commitments backed by municipal ordinance, performance bonds/Letters of Credit, and automatic tax clawbacks.</span>
+          </label>
+          <label class="gate-row">
+            <input type="checkbox" id="gate-5" onchange="updateScorecard()" />
+            <span><strong>5. Transparency Gate:</strong> Zero NDAs shielding water, power, or tax terms; continuous public air, noise, and energy telemetry (PUE/WUE).</span>
+          </label>
         </div>
       </section>
     </div>
-
-    <!-- Full 6-Flow Reference Matrix -->
-    <section class="card">
-      <h2>The 6-Flow Evaluation Matrix</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Flow Domain</th>
-            <th>Extractive (-2 to -1)</th>
-            <th>Mixed / Compensatory (0)</th>
-            <th>Generative (+1 to +2)</th>
-            <th>Unknown (U)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Government &amp; Governance</strong></td>
-            <td>Fast-tracked zoning; NDAs conceal scope; "deploy first, permit later" operations; zero consultation.</td>
-            <td>Standard municipal permitting followed by reactive ordinances or voluntary pledges.</td>
-            <td>Pre-permitting disclosure; binding CBA/CBO tied to zoning; community oversight board with enforcement triggers.</td>
-            <td>Shell-company filings; active NDAs blocking zoning, water, or interconnection terms.</td>
-          </tr>
-          <tr>
-            <td><strong>2. Industry &amp; Economic Value</strong></td>
-            <td>Compute value exported externally; minimal permanent local headcount; no local supply-chain ties.</td>
-            <td>Short-term construction boom and brownfield cleanup, but operations remain isolated.</td>
-            <td>Co-located innovation hubs, open compute grants for local institutions, binding local-hire/vendor quotas.</td>
-            <td>Compute capacity, tenant structure, and permanent staffing commitments undisclosed.</td>
-          </tr>
-          <tr>
-            <td><strong>3. Community &amp; Health</strong></td>
-            <td>Sited in overburdened/EJ tracts; unmitigated noise, thermal, or air burden; conditional buyouts.</td>
-            <td>One-off charitable donations or home-repair grants offered <em>after</em> litigation or friction.</td>
-            <td>Developer-funded independent technical counsel pre-build; continuous public air/noise monitoring; health fund.</td>
-            <td>Baseline health/noise assessments absent; no grievance mechanism or public reporting.</td>
-          </tr>
-          <tr>
-            <td><strong>4. Fiscal &amp; Tax</strong></td>
-            <td>Multi-decade tax abatements (PILOT/TIF) with zero clawbacks; ratepayers subsidize grid upgrades.</td>
-            <td>Full property tax paid (no PILOT), or partial revenue-sharing capped at a small fraction of capital.</td>
-            <td>Uncapped revenue sharing; minimum tax guarantees with liquidated damages; strict ratepayer ring-fencing.</td>
-            <td>Tax incentive terms sealed; utility tariff/interconnection cost allocation hidden from public review.</td>
-          </tr>
-          <tr>
-            <td><strong>5. Environmental &amp; Grid</strong></td>
-            <td>Unpermitted gas/diesel turbines; heavy draw on stressed potable aquifers; grid congestion risks.</td>
-            <td>Net-zero pledges relying on distant offsets, or greywater recycling paired with fossil backup/peaking.</td>
-            <td>Closed-loop/zero-water cooling (WUE near 0); 24/7 local clean energy + BESS; grid-interruptible load agreement.</td>
-            <td>Water Usage Effectiveness (WUE), Power Usage Effectiveness (PUE), and backup fuel permits withheld.</td>
-          </tr>
-          <tr>
-            <td><strong>6. Education &amp; Workforce</strong></td>
-            <td>Zero investment in local schools or technical pipelines; out-of-market recruitment for skilled roles.</td>
-            <td>One-time philanthropic grants for deferred school maintenance or equipment without curriculum ties.</td>
-            <td>Multi-year funding for accredited AI/grid/HVAC engineering pipelines, paid apprenticeships, and faculty fellowships.</td>
-            <td>Workforce training commitments vague or lacking measurable local placement targets.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <footer>
-      Maryland Data Center Growth Tracker (MDCGT) &bull; Experimental Language Modeling (ELM) Lab, Morgan State University
-    </footer>
-  </div>
+  </main>
 
   <script>
-    const presets = {
-      konterra: { gov: "U", ind: "U", com: "-1", fis: "U", env: "U", edu: "U", gates: [false, false, false, false, false] },
-      quantum:  { gov: "-1", ind: "0", com: "-1", fis: "-1", env: "-2", edu: "U", gates: [false, false, false, false, false] },
-      memphis:  { gov: "-2", ind: "-1", com: "-1", fis: "1", env: "-2", edu: "0", gates: [false, false, false, false, false] },
-      generative: { gov: "2", ind: "2", com: "2", fis: "2", env: "2", edu: "2", gates: [true, true, true, true, true] }
+    const flowNotes = {
+      gov: {
+        "U": "Shell-company filings or active NDAs blocking zoning, water, or interconnection terms.",
+        "-2": "Fast-tracked zoning/permitting; NDAs conceal project scope; 'deploy first, permit later' operations.",
+        "-1": "Limited public notice; weak municipal oversight or preemption of local protections.",
+        "0": "Standard municipal permitting followed by reactive ordinances or voluntary pledges.",
+        "1": "Pre-permitting public disclosure and Executive Order 01.01.2026.16 Task Force alignment review.",
+        "2": "Legally binding CBA/CBO tied to zoning approval plus community-led oversight board with enforcement triggers."
+      },
+      ind: {
+        "U": "Compute capacity, tenant structure, and permanent staffing commitments undisclosed.",
+        "-2": "Massive compute/cloud value exported externally; minimal permanent local headcount; no local supply chain.",
+        "-1": "Few permanent local roles; procurement and R&D value captured outside the host jurisdiction.",
+        "0": "Short-term construction boom and brownfield cleanup, but permanent operations remain isolated.",
+        "1": "Binding local vendor procurement quotas and structured research partnerships with local institutions.",
+        "2": "Co-located innovation hubs, open compute grants for Maryland HBCUs/public institutions, and local-hire quotas."
+      },
+      com: {
+        "U": "Baseline health/noise assessments absent; no grievance mechanism or public reporting.",
+        "-2": "Sited in overburdened/EJ neighborhoods; unmitigated noise, thermal, or air burden; conditional buyouts.",
+        "-1": "Concentrated perimeter noise/air impacts with minimal community grievance recourse.",
+        "0": "One-off charitable donations, home-repair grants, or consumer discounts offered after friction arises.",
+        "1": "Continuous public air/noise perimeter monitoring and enforceable residential acoustic limits.",
+        "2": "Developer-funded independent legal/technical counsel pre-build, public telemetry, and dedicated community health fund."
+      },
+      fis: {
+        "U": "Tax incentive terms sealed; utility tariff and interconnection cost allocation hidden from public review.",
+        "-2": "Multi-decade tax abatements (PILOT/TIF) with zero clawbacks; ratepayers subsidize grid upgrades.",
+        "-1": "State/local sales and personal property tax exemptions without binding fiscal performance floors.",
+        "0": "Full property tax paid (no PILOT), or partial revenue-sharing capped at a small fraction of facility capital.",
+        "1": "Full tax parity (no unrecovered subsidies) plus PSC large-load ratepayer ring-fencing.",
+        "2": "Uncapped revenue sharing, minimum tax-revenue guarantees with liquidated damages, and exit-fee collateral."
+      },
+      env: {
+        "U": "Water Usage Effectiveness (WUE), Power Usage Effectiveness (PUE), and backup fuel permits withheld.",
+        "-2": "Unpermitted gas/diesel turbines; heavy draw on stressed potable aquifers; high carbon intensity.",
+        "-1": "Relies on fossil-heavy grid mix and diesel backup peaking with significant watershed draw.",
+        "0": "Net-zero pledges relying on distant offsets, or greywater recycling paired with fossil backup generation.",
+        "1": "Non-potable cooling water system paired with verified clean energy procurement.",
+        "2": "Closed-loop/zero-water cooling (WUE near 0), 24/7 local clean energy + BESS, and grid-interruptible load agreement."
+      },
+      edu: {
+        "U": "Workforce training commitments vague or lacking measurable local placement targets.",
+        "-2": "Zero investment in local schools or technical pipelines; out-of-market recruitment for all skilled roles.",
+        "-1": "Aspirational hiring statements with no binding apprenticeship or wage commitments.",
+        "0": "One-time philanthropic grants for deferred school maintenance (HVAC, roofs) without curriculum ties.",
+        "1": "Project Labor Agreements (PLAs) with family-sustaining wages and paid local apprenticeships.",
+        "2": "Multi-year funding for accredited AI/grid/HVAC engineering pipelines, paid apprenticeships, and HBCU/CTE fellowships."
+      }
     };
 
-    function loadPreset(key) {
+    const presets = {
+      unregulated: {
+        btnId: "preset-unregulated",
+        name: "Unregulated PJM Hyperscale (Landover 820MW Reference)",
+        jurisdiction: "Prince George's County / PJM Corridor",
+        mw: "820 MW / Evaporative Grid-Mix",
+        flows: { gov: "-2", ind: "-1", com: "-2", fis: "-2", env: "-2", edu: "-1" },
+        gates: [false, false, false, false, false]
+      },
+      sphere: {
+        btnId: "preset-sphere",
+        name: "The Sphere at National Harbor (TIF Benchmark)",
+        jurisdiction: "Prince George's County, MD",
+        mw: "$1.4B Capital / ~$215M TIF Bonds",
+        flows: { gov: "-1", ind: "-1", com: "-1", fis: "-2", env: "-1", edu: "-1" },
+        gates: [false, false, false, false, false]
+      },
+      generative: {
+        btnId: "preset-generative",
+        name: "CBA-Bound Generative Campus (Morgan CARES + UMD Quantum Standard)",
+        jurisdiction: "Maryland Model CBO / CBA",
+        mw: "Closed-Loop / 24/7 Clean + BESS",
+        flows: { gov: "2", ind: "2", com: "2", fis: "2", env: "2", edu: "2" },
+        gates: [true, true, true, true, true]
+      },
+      konterra: {
+        btnId: "preset-konterra",
+        name: "Konterra 1 (6201 Frost Place, Laurel)",
+        jurisdiction: "Prince George's County, MD (CR-066-2026 Moratorium)",
+        mw: "20 MW Initial / 180 MW Campus Potential",
+        flows: { gov: "U", ind: "U", com: "-1", fis: "U", env: "U", edu: "U" },
+        gates: [false, false, false, false, false]
+      }
+    };
+
+    function applyPreset(key) {
       const p = presets[key];
-      document.getElementById("score-gov").value = p.gov;
-      document.getElementById("score-ind").value = p.ind;
-      document.getElementById("score-com").value = p.com;
-      document.getElementById("score-fis").value = p.fis;
-      document.getElementById("score-env").value = p.env;
-      document.getElementById("score-edu").value = p.edu;
-      p.gates.forEach((val, idx) => { document.getElementById("g" + (idx + 1)).checked = val; });
-      calculateDCCEI();
+      document.querySelectorAll(".preset-card").forEach(el => el.classList.remove("selected"));
+      const activeBtn = document.getElementById(p.btnId);
+      if (activeBtn) activeBtn.classList.add("selected");
+
+      document.getElementById("meta-name").value = p.name;
+      document.getElementById("meta-jurisdiction").value = p.jurisdiction;
+      document.getElementById("meta-mw").value = p.mw;
+
+      Object.keys(p.flows).forEach(k => {
+        document.getElementById("flow-" + k).value = p.flows[k];
+      });
+      p.gates.forEach((checked, i) => {
+        document.getElementById("gate-" + (i + 1)).checked = checked;
+      });
+
+      updateScorecard();
     }
 
-    function calculateDCCEI() {
-      const ids = ["gov", "ind", "com", "fis", "env", "edu"];
-      let total = 0;
+    function resetScorecard() {
+      document.querySelectorAll(".preset-card").forEach(el => el.classList.remove("selected"));
+      document.getElementById("meta-name").value = "";
+      document.getElementById("meta-jurisdiction").value = "";
+      document.getElementById("meta-mw").value = "";
+      ["gov", "ind", "com", "fis", "env", "edu"].forEach(k => {
+        document.getElementById("flow-" + k).value = "0";
+      });
+      [1, 2, 3, 4, 5].forEach(i => {
+        document.getElementById("gate-" + i).checked = false;
+      });
+      updateScorecard();
+    }
+
+    function updateScorecard() {
+      const keys = ["gov", "ind", "com", "fis", "env", "edu"];
+      let rawSum = 0;
       let unknowns = 0;
       let belowZero = false;
 
-      ids.forEach(id => {
-        const val = document.getElementById("score-" + id).value;
+      keys.forEach(k => {
+        const val = document.getElementById("flow-" + k).value;
+        document.getElementById("note-" + k).textContent = flowNotes[k][val];
         if (val === "U") {
           unknowns++;
         } else {
           const num = parseInt(val, 10);
-          total += num;
+          rawSum += num;
           if (num < 0) belowZero = true;
         }
       });
 
-      const govVal = document.getElementById("score-gov").value;
-      const envVal = document.getElementById("score-env").value;
-      const g1 = document.getElementById("g1").checked;
-      const g4 = document.getElementById("g4").checked;
+      const gatesChecked = [1, 2, 3, 4, 5].filter(i => document.getElementById("gate-" + i).checked).length;
+      const g1 = document.getElementById("gate-1").checked;
+      const g4 = document.getElementById("gate-4").checked;
+      const govVal = document.getElementById("flow-gov").value;
+      const envVal = document.getElementById("flow-env").value;
+
+      // Normalize -12..+12 onto 1..10 Basic-Needs Index scale when disclosed
+      const basicNeeds10 = unknowns >= 2 ? "U" : Math.max(1, Math.min(10, Math.round(((rawSum + 12) / 24) * 9 + 1)));
+
+      document.getElementById("basic-needs-index").textContent =
+        basicNeeds10 === "U" ? "Basic-Needs Index: U (Opaque)" : `Basic-Needs Index: ${basicNeeds10} / 10`;
+      document.getElementById("net-raw-score").textContent =
+        `6-Flow Net: ${rawSum > 0 ? "+" + rawSum : rawSum} / +12`;
+      document.getElementById("unknown-count").textContent = `Unknowns (U): ${unknowns}`;
 
       const badge = document.getElementById("tier-badge");
-      const summary = document.getElementById("score-summary");
       const expl = document.getElementById("tier-explanation");
-
-      summary.textContent = `Net Score: ${total > 0 ? "+" + total : total} / +12 • Unknowns (U): ${unknowns}`;
-
       badge.className = "tier-badge";
+
       if (unknowns >= 2) {
         badge.classList.add("tier-unknown");
         badge.textContent = "Unknown / Opaque Exchange";
         expl.textContent = "Two or more core flows are shielded by NDAs or lack verifiable baseline disclosures. Classify as Unknown until public records are released.";
-      } else if (total <= -3 || ((govVal === "-2" || envVal === "-2") && (!g1 || !g4))) {
+      } else if (rawSum <= -3 || ((govVal === "-2" || envVal === "-2") && (!g1 || !g4))) {
         badge.classList.add("tier-extractive");
         badge.textContent = "Extractive Exchange";
-        expl.textContent = "Externalizes health, air, water, or grid costs onto local residents while capturing high-margin compute revenue without binding local accountability.";
-      } else if (total >= 7 && !belowZero && g1 && g4) {
+        expl.textContent = "Externalizes utility rate, water, air, or fiscal burdens onto local households while capturing high-margin capital without binding reciprocity.";
+      } else if (rawSum >= 7 && !belowZero && g1 && g4) {
         badge.classList.add("tier-generative");
         badge.textContent = "Generative Exchange";
-        expl.textContent = "Legally enforceable CBA/CBO signed prior to construction, ratepayer and aquifer protections locked in, and recurring wealth/workforce circulation into the host community.";
+        expl.textContent = "Enforceable CBA/CBO finalized prior to permitting, household ratepayer and aquifer shields locked in, and recurring wealth/workforce circulation.";
       } else {
         badge.classList.add("tier-mixed");
         badge.textContent = "Mixed / Compensatory Exchange";
-        expl.textContent = "Characterized by partial tax collection or philanthropic offsets paired with unmitigated environmental, grid, or governance asymmetries.";
+        expl.textContent = "Partial tax capture or philanthropic offsets paired with unmitigated environmental, grid, or governance asymmetries.";
       }
+
+      document.getElementById("gate-warning-box").innerHTML =
+        `<strong>Red-Flag Gate Check:</strong> ${gatesChecked} of 5 binding statutory/CBA gates verified.` +
+        (gatesChecked < 5 ? " Unchecked gates indicate exposure to NDA secrecy, unrecovered subsidies, or ratepayer cost-shifting." : " All 5 structural guardrails verified.");
     }
 
-    calculateDCCEI();
+    function copySummary() {
+      const name = document.getElementById("meta-name").value || "Unnamed Proposal";
+      const jur = document.getElementById("meta-jurisdiction").value || "Unspecified Jurisdiction";
+      const mw = document.getElementById("meta-mw").value || "Capacity Unspecified";
+      const tier = document.getElementById("tier-badge").textContent;
+      const bni = document.getElementById("basic-needs-index").textContent;
+      const net = document.getElementById("net-raw-score").textContent;
+      const unk = document.getElementById("unknown-count").textContent;
+
+      const labels = {
+        gov: "1. Government & Governance",
+        ind: "2. Industry & Economic Value",
+        com: "3. Community & Health",
+        fis: "4. Fiscal & Tax",
+        env: "5. Environmental & Grid",
+        edu: "6. Education & Workforce"
+      };
+      const lines = Object.keys(labels).map(k => `- ${labels[k]}: ${document.getElementById("flow-" + k).value}`);
+
+      const text = [
+        `DCCEI Basic-Needs Scorecard Summary`,
+        `Project: ${name} (${jur} | ${mw})`,
+        `Classification: ${tier} | ${bni} | ${net} | ${unk}`,
+        `Domain Scores:`,
+        ...lines,
+        `Source: Maryland Data Center Growth Tracker (shelley-neumeister.github.io/mdcgt-website/dccei/)`
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        const fb = document.getElementById("copy-feedback");
+        fb.style.display = "inline";
+        setTimeout(() => { fb.style.display = "none"; }, 2500);
+      });
+    }
+
+    updateScorecard();
   </script>
 </body>
 </html>
